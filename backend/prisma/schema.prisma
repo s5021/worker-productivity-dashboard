@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Worker {
+  id          String   @id @default(uuid())
+  workerId    String   @unique
+  name        String
+  department  String?
+  shift       String?
+  events      Event[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("workers")
+}
+
+model Workstation {
+  id            String   @id @default(uuid())
+  stationId     String   @unique
+  name          String
+  type          String
+  location      String?
+  events        Event[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  @@map("workstations")
+}
+
+model Event {
+  id            String      @id @default(uuid())
+  timestamp     DateTime
+  workerId      String
+  workstationId String
+  eventType     EventType
+  confidence    Float
+  count         Int         @default(1)
+  processed     Boolean     @default(false)
+  worker        Worker      @relation(fields: [workerId], references: [workerId])
+  workstation   Workstation @relation(fields: [workstationId], references: [stationId])
+  createdAt     DateTime    @default(now())
+  
+  @@index([timestamp])
+  @@index([workerId, timestamp])
+  @@index([workstationId, timestamp])
+  @@unique([timestamp, workerId, workstationId, eventType])
+  @@map("events")
+}
+
+enum EventType {
+  working
+  idle
+  absent
+  product_count
+}
