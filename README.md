@@ -745,20 +745,12 @@ MIT License - See LICENSE file for details
 
 ---
 
-## 👤 Author
-
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
-
----
 
 ## 🙏 Acknowledgments
 
-- BizTech Analytics for the technical assessment opportunity
 - Anthropic for AI assistance in development
 - Open-source community for amazing tools
 
 ---
 
-**Built with ❤️ for BizTech Analytics Technical Assessment 2026**
+**Built with ❤️ **
